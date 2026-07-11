@@ -1,0 +1,9 @@
+[
+  { "name": "HTML5 & CSS3", "note": "sin frameworks de estilos" },
+  { "name": "JavaScript (ES Modules)", "note": "sin bundler" },
+  { "name": "View Transitions API", "note": "cambio de tema" },
+  { "name": "Web Animations API", "note": "vuelo de la cassette" },
+  { "name": "GitHub REST API", "note": "datos de proyectos" },
+  { "name": "js-dos / WebAssembly", "note": "easter egg" },
+  { "name": "localStorage / sessionStorage", "note": "persistencia" }
+]

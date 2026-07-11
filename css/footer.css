@@ -1,0 +1,146 @@
+.back-panel {
+  position: relative;
+  z-index: 1;
+  background: var(--panel);
+  border-top: 5px solid var(--ink);
+  padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+}
+
+.back-panel__inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.back-panel__label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0 0 1.25rem;
+}
+
+.back-panel__ports {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2.5rem, 8vw, 5rem);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Cada puerto: jack fijo en el panel + cable suelto que se enchufa al hacer click */
+.rca-port {
+  --cable-color: #999;
+  position: relative;
+  width: 90px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* El jack (hembra), fijo en el panel */
+.rca-port__jack {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: #262626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+.rca-port__jack::after {
+  content: "";
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  border: 2px solid #444;
+}
+
+/* Anillo de "chispa" que pulsa al conectar */
+.rca-port__spark {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--cable-color);
+  transform: translate(-50%, 0) scale(1);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.rca-port.is-connecting .rca-port__spark {
+  animation: sparkPulse 0.5s ease-out;
+}
+@keyframes sparkPulse {
+  0% { opacity: 0.9; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(2.1); }
+}
+
+/* El cable (macho): un SVG con un tramo de cable curvo + conector,
+   parte "suelto" a un lado y se anima hacia el jack al hacer click. */
+.rca-port__cable-btn {
+  position: relative;
+  z-index: 3;
+  width: 90px;
+  height: 74px;
+  margin-top: -4px;
+  cursor: pointer;
+  transform: translate(22px, 6px) rotate(18deg);
+  transform-origin: 70% 0%;
+  transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.rca-port__cable-btn:hover { transform: translate(18px, 2px) rotate(12deg); }
+.rca-port__cable-btn.is-plugged {
+  transform: translate(0, 0) rotate(0deg);
+}
+
+.rca-port__cable-btn svg { width: 100%; height: 100%; overflow: visible; }
+.rca-port__cable-wire {
+  fill: none;
+  stroke: var(--cable-color);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.rca-port__cable-plug {
+  fill: var(--cable-color);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.rca-port__cable-plug-core {
+  fill: #1a1a1a;
+}
+
+.rca-port__label {
+  margin-top: 0.4rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  opacity: 0.75;
+}
+
+/* Sticker/tip del easter egg, ubicado como calcomanía en el panel trasero */
+.back-panel__egg-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.8rem;
+  border: 2px dashed var(--ink);
+  border-radius: 20px;
+  transform: rotate(-2deg);
+  opacity: 0.75;
+  margin-bottom: 1.75rem;
+}
+
+.back-panel__note {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  opacity: 0.6;
+  margin: 0;
+}

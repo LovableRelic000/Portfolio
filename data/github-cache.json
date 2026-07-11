@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "generatedAt": "2026-07-11T06:09:17.047Z"
+  },
+  "LovableRelic000/MedAgendaPHP": {
+    "description": "Gestor de citas médicas con autenticación, calendario, notificaciones push y generación de informes.",
+    "languages": [
+      {
+        "name": "PHP",
+        "pct": 49
+      },
+      {
+        "name": "HTML",
+        "pct": 40
+      },
+      {
+        "name": "Hack",
+        "pct": 7
+      },
+      {
+        "name": "CSS",
+        "pct": 4
+      }
+    ],
+    "updatedAt": "2026-07-11",
+    "url": "https://github.com/LovableRelic000/MedAgendaPHP"
+  },
+  "SoyWSN/ExamenAurelio": {
+    "description": "Examen practico del 1er parcial",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "pct": 99
+      },
+      {
+        "name": "CSS",
+        "pct": 1
+      },
+      {
+        "name": "HTML",
+        "pct": 1
+      }
+    ],
+    "updatedAt": "2026-06-17",
+    "url": "https://github.com/SoyWSN/ExamenAurelio"
+  },
+  "LovableRelic000/PsicoNexus": {
+    "description": "Plataforma de gestión de sesiones terapéuticas con el hardware dedicado, con autenticación, estadisticas, notificaciones push e historial.",
+    "languages": [
+      {
+        "name": "JavaScript",
+        "pct": 83
+      },
+      {
+        "name": "Kotlin",
+        "pct": 11
+      },
+      {
+        "name": "TypeScript",
+        "pct": 6
+      }
+    ],
+    "updatedAt": "2026-07-11",
+    "url": "https://github.com/LovableRelic000/PsicoNexus"
+  }
+}

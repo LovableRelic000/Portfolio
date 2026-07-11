@@ -1,0 +1,45 @@
+/* ============================================================
+   SISTEMA DE 3 TEMAS
+   Cada tema define: --bg, --text, --ink, --panel (carcasa TV),
+   --accent, --accent-2, --panel-2 (superficies secundarias)
+   ============================================================ */
+
+/* 1. INDUSTRIAL RETRO (Braun / NES) — tema por defecto */
+body[data-theme="industrial"] {
+  --bg: #F4F1EA;
+  --text: #2B2B2A;
+  --ink: #2B2B2A;
+  --panel: #D1D5DB;
+  --panel-2: #E8E5DC;
+  --accent: #FF6B35;
+  --accent-2: #2B2B2A;
+  --screen-bg: #1a1c16;
+}
+
+/* 2. MIDNIGHT HACKER (modo oscuro de alta gama) */
+body[data-theme="hacker"] {
+  --bg: #0F172A;
+  --text: #e2e8f0b2;
+  --ink: #e2e8f0b2;
+  --panel: #F5F5DC;
+  --panel-2: #1E293B;
+  --accent: #06B6D4;
+  --accent-2: #06B6D4;
+  --screen-bg: #030712;
+}
+
+/* 3. LO-FI STUDIO (relajado / anime) */
+body[data-theme="lofi"] {
+  --bg: #E0E7FF;
+  --text: #1E1B4B;
+  --ink: #1E1B4B;
+  --panel: #FFFFFF;
+  --panel-2: #EEF0FF;
+  --accent: #10B981;
+  --accent-2: #F59E0B;
+  --screen-bg: #14122b;
+}
+
+/* La carcasa de la TV (--panel) siempre usa tinta oscura para el borde,
+   salvo en hacker donde el contraste "brutal" pedido en el brief
+   requiere una carcasa clara sobre borde oscuro consistente con --ink. */

@@ -1,0 +1,93 @@
+.manual {
+  position: relative;
+  z-index: 1;
+  padding: 5rem clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  justify-content: center;
+}
+
+.manual__page {
+  width: 100%;
+  max-width: 880px;
+  background: var(--panel-2);
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0px var(--ink);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+}
+
+/* Perforaciones tipo hoja de manual impreso */
+.manual__page::before {
+  content: "";
+  position: absolute;
+  left: -2px; top: 24px; bottom: 24px;
+  width: 3px;
+  background-image: radial-gradient(circle, var(--bg) 2.5px, transparent 2.6px);
+  background-size: 3px 22px;
+  background-repeat: repeat-y;
+}
+
+.manual__header {
+  border-bottom: 3px dashed var(--ink);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.manual__doc-num {
+  display: block;
+  font-family: "Space Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+  margin-bottom: 0.4rem;
+}
+.manual__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0;
+}
+
+.manual__intro {
+  line-height: 1.65;
+  max-width: 62ch;
+  margin: 0 0 2.25rem;
+  opacity: 0.9;
+}
+
+.manual__section-title {
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.25rem;
+  color: var(--accent);
+}
+
+.manual__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.9rem;
+}
+
+.skill-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.7rem 0.9rem;
+  background: var(--bg);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+  cursor: default;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.skill-tag:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+.skill-tag__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}

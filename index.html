@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adrian Lara — Desarrollador Frontend & Backend</title>
+<meta name="description" content="Portafolio de Adrian Lara, desarrollador de software. Código limpio en el frontend, soluciones lógicas en el backend." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/themes.css" />
+<link rel="stylesheet" href="css/navbar.css" />
+<link rel="stylesheet" href="css/hero.css" />
+<link rel="stylesheet" href="css/manual.css" />
+<link rel="stylesheet" href="css/stack.css" />
+<link rel="stylesheet" href="css/hardware.css" />
+<link rel="stylesheet" href="css/footer.css" />
+</head>
+<body data-theme="industrial">
+
+<!-- Fondo decorativo global: iconos retro tenues, fijo detrás de todo el contenido
+     (menos navbar/footer, que pintan su propio fondo sólido encima) -->
+<div class="site-bg-grid" aria-hidden="true">
+  <div class="site-bg-grid__inner"></div>
+</div>
+
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <a href="#inicio" class="navbar__name">Adrian Lara<span class="navbar__blink">_</span></a>
+
+  <nav class="navbar__links" aria-label="Navegación principal">
+    <a href="#inicio" class="navbar__link">Inicio</a>
+    <a href="#sobre-mi" class="navbar__link">Sobre mí</a>
+    <a href="#stack" class="navbar__link">IA</a>
+    <a href="#proyectos" class="navbar__link">Proyectos</a>
+  </nav>
+
+  <div class="theme-deck" role="group" aria-label="Selector de tema visual">
+    <button class="theme-deck__btn" data-theme-btn="industrial" aria-pressed="true" title="Industrial Retro">
+      <span class="theme-deck__led"></span>TV
+    </button>
+    <button class="theme-deck__btn" data-theme-btn="hacker" aria-pressed="false" title="Midnight Hacker">
+      <span class="theme-deck__led"></span>NET
+    </button>
+    <button class="theme-deck__btn" data-theme-btn="lofi" aria-pressed="false" title="Lo-Fi Studio">
+      <span class="theme-deck__led"></span>FM
+    </button>
+  </div>
+
+  <button class="navbar__burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="hero__inner">
+    <p class="hero__eyebrow">Frontend & Backend Developer</p>
+    <h1 class="hero__title">
+      Hola, soy<br />
+      <span class="hero__title-name">Adrian Lara.</span>
+    </h1>
+    <p class="hero__subtitle">
+      Desarrollo código limpio en el frontend<br class="hero__br" />
+      y soluciones lógicas en el backend.
+    </p>
+    <button class="hero__cta" id="ctaScroll">
+      <span>Descubre más de mi trabajo</span>
+      <span class="hero__cta-arrow">↓</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ SOBRE MÍ / MANUAL ============ -->
+<section class="manual" id="sobre-mi">
+  <div class="manual__page">
+    <header class="manual__header">
+      <span class="manual__doc-num">FIG. 01 — QUIEN SOY</span>
+      <h2 class="manual__title">Sobre mí</h2>
+    </header>
+
+    <p class="manual__intro">
+      Construyo interfaces cuidadas y sistemas que se sostienen detrás de ellas. Me
+      interesa tanto el pixel perfecto que los usuarios ven como la arquitectura que lo entrega a tiempo.
+      Este manual resume mis herramientas incluidas de fábrica.
+    </p>
+
+    <h3 class="manual__section-title">Especificaciones técnicas</h3>
+    <div class="manual__grid" id="skillsGrid" aria-label="Habilidades técnicas">
+      <!-- Se llena por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ IA EN EL FLUJO DE TRABAJO ============ -->
+<section class="stack" id="stack">
+  <div class="stack__inner">
+    <header class="stack__header">
+      <span class="stack__eyebrow">BITÁCORA DE ACTUALIZACIONES</span>
+      <h2 class="stack__title">IA en el flujo de trabajo</h2>
+      <p class="stack__hint">Cómo integro modelos locales y generación de imagen al proceso de todos los días.</p>
+    </header>
+
+    <div class="stack__terminal hard-panel">
+      <div class="stack__terminal-bar">
+        <span class="stack__terminal-dot"></span>
+        <span class="stack__terminal-dot"></span>
+        <span class="stack__terminal-dot"></span>
+        <span class="stack__terminal-name">workflow.log</span>
+      </div>
+      <div class="stack__terminal-body" id="stackBio">
+        <!-- Se llena por JS: líneas con efecto de aparición progresiva -->
+      </div>
+    </div>
+
+    <div class="stack__categories" id="stackCategories">
+      <!-- Se llena por JS desde data/stack.json -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZONA DE HARDWARE ============ -->
+<section class="hardware" id="proyectos">
+  <div class="hardware__inner">
+    <header class="hardware__header">
+      <span class="hardware__eyebrow">ZONA DE EXPERIENCIA</span>
+      <h2 class="hardware__title">Proyectos</h2>
+      <p class="hardware__hint">Selecciona una cinta e insértala en la ranura ↴</p>
+    </header>
+
+    <div class="hardware__stage">
+
+      <!-- Televisión CRT (centrada, grande) -->
+      <div class="crt" id="crtTV">
+        <div class="crt__body">
+          <div class="crt__speaker-grill" aria-hidden="true"></div>
+
+          <div class="crt__screen-frame">
+            <div class="crt__screen" id="crtScreen">
+              <div class="crt__scanlines" aria-hidden="true"></div>
+              <div class="crt__vignette" aria-hidden="true"></div>
+              <div class="crt__glow" aria-hidden="true"></div>
+
+              <div id="doomContainer" class="crt__doom-container" hidden></div>
+
+              <div class="crt__content" id="crtContent">
+                <div class="crt__idle" id="crtIdle">
+                  <p class="crt__idle-text">SIN SEÑAL</p>
+                  <p class="crt__idle-sub">Inserta una cinta VHS para comenzar</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="crt__slot-frame">
+            <div class="crt__slot" id="crtSlot" aria-hidden="true"></div>
+          </div>
+
+          <div class="crt__controls">
+            <button class="crt__btn crt__btn--power" id="btnPower" title="Power" data-vol="power">⏻</button>
+            <button class="crt__btn" id="btnVolDown" title="Vol-" data-vol="down">−</button>
+            <button class="crt__btn" id="btnVolUp" title="Vol+" data-vol="up">+</button>
+            <button class="crt__btn" id="btnChannel" title="Channel" data-vol="channel">CH</button>
+          </div>
+
+          <div class="crt__menu" id="crtMenu" aria-label="Menú de la pantalla">
+            <button class="crt__menu-btn is-active" data-page="sinopsis">Sinopsis</button>
+            <button class="crt__menu-btn" data-page="galeria">Galería</button>
+            <button class="crt__menu-btn" data-page="codigo">Código</button>
+          </div>
+        </div>
+
+        <p class="crt__brand">MODELO CRT-2600 · COLOR TELEVISION</p>
+      </div>
+
+      <!-- Tray de cintas VHS, vista POV desde arriba, debajo de la TV -->
+      <div class="vhs-tray-wrap">
+        <p class="vhs-tray__hint">TUS CINTAS</p>
+        <div class="vhs-tray" id="vhsShelf" aria-label="Estante de proyectos">
+          <!-- Se llena por JS desde data/projects.json -->
+        </div>
+      </div>
+
+      <!-- Placa "hecho con", a manera de spec-sheet/certificación -->
+      <div class="built-with" id="builtWith">
+        <div class="built-with__plate">
+          <span class="built-with__seal" aria-hidden="true">✓</span>
+          <div>
+            <p class="built-with__title">Hecho con — Spec Sheet</p>
+            <ul class="built-with__list" id="builtWithList">
+              <!-- Se llena por JS desde data/built-with.json -->
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER (PANEL TRASERO) ============ -->
+<footer class="back-panel" id="contacto">
+  <div class="back-panel__inner">
+    <p class="back-panel__label">PANEL DE CONEXIONES — PARTE TRASERA</p>
+
+    <span class="back-panel__egg-sticker" title="Pista">📼 SERVICE MODE: VOL+ · VOL− · VOL+</span>
+
+    <div class="back-panel__ports" id="backPanelPorts">
+      <!-- Se llena por JS: 3 puertos RCA -->
+    </div>
+
+    <p class="back-panel__note">
+      Adrian Lara © <span id="year"></span> · Enchufa un cable para conectar
+    </p>
+  </div>
+</footer>
+
+<!-- Overlay de estática al insertar cinta -->
+<div class="static-overlay" id="staticOverlay" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

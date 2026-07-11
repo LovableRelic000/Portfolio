@@ -1,0 +1,126 @@
+/* ============ RESET ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ============ MOTION SAFETY ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============ BASE ============ */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+.display-font { font-family: "Space Grotesk", sans-serif; }
+.mono-font { font-family: "Space Mono", monospace; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Utilidad para bordes/sombras duras de estilo caricaturizado */
+.hard-panel {
+  border: 4px solid var(--ink);
+  box-shadow: 8px 8px 0px var(--ink);
+  background: var(--panel);
+}
+
+/* Overlay de estática (ruido analógico al insertar cinta) */
+.static-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px);
+  background-color: #111;
+  mix-blend-mode: overlay;
+}
+.static-overlay.is-flashing {
+  opacity: 0.9;
+  animation: staticFlicker 0.2s steps(6) 1;
+}
+@keyframes staticFlicker {
+  0%, 100% { opacity: 0.9; }
+  20% { opacity: 0.4; }
+  40% { opacity: 1; }
+  60% { opacity: 0.3; }
+  80% { opacity: 0.8; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   FONDO DECORATIVO GLOBAL
+   Iconos retro (cassette, VHS, disco, TV) en tono --ink, muy tenue,
+   fijos detrás de TODA la página (navbar y footer pintan su propio
+   fondo sólido encima, así que ahí no se ve). Usa currentColor dentro
+   del SVG para heredar el --ink del tema activo automáticamente.
+   ============================================================ */
+.site-bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-bg-grid__inner {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  color: var(--ink);
+  opacity: 0.08;
+  transform: rotate(-14deg);
+  background-repeat: repeat;
+  background-size: 190px 190px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10' y='14' width='38' height='24' rx='3'/%3E%3Ccircle cx='21' cy='26' r='5.5'/%3E%3Ccircle cx='37' cy='26' r='5.5'/%3E%3Cline x1='16' y1='34' x2='42' y2='34'/%3E%3Ccircle cx='140' cy='34' r='15'/%3E%3Ccircle cx='140' cy='34' r='4'/%3E%3Crect x='10' y='112' width='50' height='32' rx='3'/%3E%3Ccircle cx='23' cy='123' r='5.5'/%3E%3Ccircle cx='47' cy='123' r='5.5'/%3E%3Cline x1='16' y1='136' x2='54' y2='136'/%3E%3Crect x='118' y='114' width='40' height='30' rx='4'/%3E%3Cline x1='128' y1='114' x2='122' y2='102'/%3E%3Cline x1='148' y1='114' x2='154' y2='102'/%3E%3Cline x1='126' y1='150' x2='150' y2='150'/%3E%3Cline x1='130' y1='144' x2='130' y2='150'/%3E%3Cline x1='146' y1='144' x2='146' y2='150'/%3E%3C/g%3E%3C/svg%3E");
+  animation: siteGridDrift 60s linear infinite;
+}
+
+@keyframes siteGridDrift {
+  from { background-position: 0 0; }
+  to { background-position: 190px 190px; }
+}
+
+/* Nota: el color base vive en <body> (arriba), no en <html> — las variables
+   de tema (--bg, --ink, etc.) están definidas en body[data-theme="..."] y
+   los custom properties de CSS solo heredan hacia abajo, nunca hacia arriba.
+   La capa fija de abajo sigue viéndose porque es un hijo de body con su
+   propio z-index, pintando por encima del fondo de body pero por debajo
+   del contenido de las secciones (que tienen z-index:1). */

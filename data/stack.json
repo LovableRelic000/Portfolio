@@ -1,0 +1,17 @@
+[
+  {
+    "id": "llm",
+    "label": "Modelos de lenguaje",
+    "items": ["LM Studio", "Ollama", "Llama.cpp", "QWEN", "GEMMA", "Codex"]
+  },
+  {
+    "id": "imagegen",
+    "label": "Generación de imagen",
+    "items": ["ComfyUI", "Stability Matrix", "ForgeUI", "Hugging Face", "Checkpoints propios", "LoRAs"]
+  },
+  {
+    "id": "flujo",
+    "label": "En el flujo diario",
+    "items": ["Prompt engineering", "Fine-tuning ligero", "Embeddings", "Quantización", "Prototipado rápido", "AI Audits"]
+  }
+]

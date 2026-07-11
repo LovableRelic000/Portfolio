@@ -1,0 +1,79 @@
+[
+  {
+    "id": "proj-01",
+    "label": "VOL. 01",
+    "title": "Med Agenda",
+    "owner": "LovableRelic000",
+    "repo": "MedAgendaPHP",
+    "color": "#FF6B35",
+    "fallbackDescription": "Gestor de citas médicas con autenticación, calendario, notificaciones push y generación de informes.",
+    "fallbackLanguages": [
+      { "name": "PHP", "pct": 49 },
+      { "name": "HTML", "pct": 40 },
+      { "name": "Hack", "pct": 7 },
+      { "name": "CSS", "pct": 4 }
+    ],
+    "fallbackUpdated": "2026-07-11",
+    "images": [
+     "assets/screenshots/MedAgenda-01.png",
+     "assets/screenshots/MedAgenda-02.png"
+   ]
+  },
+  {
+    "id": "proj-02",
+    "label": "VOL. 02",
+    "title": "La Casa Amarilla",
+    "owner": "SoyWSN",
+    "repo": "ExamenAurelio",
+    "color": "#06B6D4",
+    "fallbackDescription": "E-commerce ligero con carrito persistente, panel de administración y opción de pasar pedido a chat de WhatsApp e Instagram.",
+    "fallbackLanguages": [
+      { "name": "JavaScript", "pct": 55 },
+      { "name": "CSS", "pct": 30 },
+      { "name": "HTML", "pct": 15 }
+    ],
+    "fallbackUpdated": "2026-03-02",
+    "images": [
+     "assets/screenshots/LaCasaAmarilla-01.png",
+     "assets/screenshots/LaCasaAmarilla-02.png"
+   ]
+  },
+  {
+    "id": "proj-03",
+    "label": "VOL. 03",
+    "title": "TicketHub",
+    "owner": "tokioohh",
+    "repo": "tickethub",
+    "color": "#10B981",
+    "fallbackDescription": "Plataforma de venta de entradas con autenticación, panel de administración y generación de códigos QR para cada ticket.",
+    "fallbackLanguages": [
+      { "name": "JavaScript", "pct": 97 },
+      { "name": "CSS", "pct": 2 },
+      { "name": "HTML", "pct": 1 }
+    ],
+    "fallbackUpdated": "2026-06-20",
+    "images": [
+     "assets/screenshots/TicketHub-01.jpg",
+     "assets/screenshots/TicketHub-02.jpg"
+   ]
+  },
+  {
+    "id": "proj-04",
+    "label": "VOL. 04",
+    "title": "Psico Nexus",
+    "owner": "LovableRelic000",
+    "repo": "PsicoNexus",
+    "color": "#F59E0B",
+    "fallbackDescription": "Plataforma de gestión de sesiones terapéuticas con el hardware dedicado, con autenticación, estadisticas, notificaciones push e historial.",
+    "fallbackLanguages": [
+      { "name": "JavaScript", "pct": 83 },
+      { "name": "Kotlin", "pct": 11 },
+      { "name": "TypeScript", "pct": 6 }
+    ],
+    "fallbackUpdated": "2026-07-11",
+    "images": [
+     "assets/screenshots/PsicoNexus-01.jpg",
+     "assets/screenshots/PsicoNexus-02.jpg"
+    ]
+  }
+]

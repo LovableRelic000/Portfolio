@@ -1,0 +1,411 @@
+.hardware {
+  position: relative;
+  z-index: 1;
+  padding: 5rem clamp(1.25rem, 4vw, 3rem) 6rem;
+}
+
+.hardware__header { margin-bottom: 3rem; text-align: center; }
+.hardware__eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.hardware__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  margin: 0 0 0.5rem;
+}
+.hardware__hint { opacity: 0.7; margin: 0; font-size: 0.95rem; }
+
+.hardware__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ============ TV CRT — grande, centrada, protagonista ============ */
+.crt { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; width: 100%; }
+
+.crt__body {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: var(--panel);
+  border: 5px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 12px 12px 0px var(--ink);
+  padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.25rem) 1.5rem;
+}
+
+.crt__speaker-grill {
+  position: absolute;
+  right: 18px; top: 28px; bottom: 130px;
+  width: 26px;
+  background-image: repeating-linear-gradient(
+    0deg, var(--ink) 0px, var(--ink) 3px, transparent 3px, transparent 9px
+  );
+  opacity: 0.5;
+  border-radius: 6px;
+}
+
+.crt__screen-frame {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.crt__screen {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--screen-bg);
+  transform: perspective(700px) rotateX(0.5deg);
+  box-shadow: inset 0 0 50px 14px rgba(0,0,0,0.6);
+}
+
+.crt__scanlines {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 1px, transparent 1px, transparent 3px
+  );
+  z-index: 3;
+}
+
+.crt__vignette {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 70px 22px rgba(0,0,0,0.75);
+  border-radius: inherit;
+  z-index: 3;
+}
+
+.crt__glow {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 65%);
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  z-index: 2;
+}
+
+/* Contenedor donde js-dos monta su propio canvas al arrancar Doom.
+   Vive detrás de scanlines/vignette (z-index menor) para mantener la estética CRT. */
+.crt__doom-container {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+.crt__doom-container canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; }
+
+/* Mientras Doom corre, aligeramos los filtros más costosos (ver nota de rendimiento) */
+.crt__screen.is-playing-doom .crt__vignette { box-shadow: inset 0 0 30px 8px rgba(0,0,0,0.5); }
+.crt__screen.is-playing-doom { transform: none; }
+
+.crt__content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem;
+  color: #d7f7d0;
+  font-family: "Space Mono", monospace;
+  text-align: center;
+}
+
+.crt__idle-text {
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+  margin: 0 0 0.4rem;
+  animation: crtFlicker 3s infinite;
+}
+.crt__idle-sub { font-size: 0.78rem; opacity: 0.6; margin: 0; }
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+}
+
+.crt__screen.is-static .crt__content { animation: screenStatic 0.2s steps(4) 1; }
+@keyframes screenStatic {
+  0%, 100% { filter: none; }
+  25% { filter: invert(1) brightness(1.5); }
+  50% { filter: brightness(2) saturate(0); }
+  75% { filter: invert(1); }
+}
+
+.crt__project {
+  width: 100%;
+  text-align: left;
+  overflow-y: auto;
+  max-height: 100%;
+  scrollbar-width: none;
+}
+.crt__project::-webkit-scrollbar { display: none; }
+
+.crt__project-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+.crt__project-desc {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #c8f5c2;
+  margin: 0 0 0.75rem;
+}
+.crt__project-meta {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin: 0 0 0.9rem;
+}
+
+.crt__lang-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.crt__lang-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.74rem; }
+.crt__lang-bar-track {
+  flex: 1; height: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.crt__lang-bar-fill { height: 100%; background: currentColor; }
+
+.crt__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.crt__gallery-tile {
+  aspect-ratio: 4/3;
+  border: 2px dashed rgba(255,255,255,0.3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 0.4rem;
+  overflow: hidden;
+}
+.crt__gallery-tile--img {
+  border-style: solid;
+  border-color: rgba(255,255,255,0.15);
+  padding: 0;
+}
+.crt__gallery-tile--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.crt__code-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #7CFFB2;
+  border: 2px solid #7CFFB2;
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.crt__loading { font-size: 0.78rem; opacity: 0.7; }
+.crt__error { font-size: 0.72rem; opacity: 0.8; line-height: 1.5; max-width: 26ch; }
+
+/* Ranura frontal visible, debajo de la pantalla */
+.crt__slot-frame {
+  display: flex;
+  justify-content: center;
+  margin-top: -4px;
+}
+.crt__slot {
+  position: relative;
+  width: 56%;
+  height: 22px;
+  background: var(--ink);
+  border-radius: 0 0 10px 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.crt__slot-mouth {
+  width: 88%;
+  height: 8px;
+  margin-top: 3px;
+  background: #000;
+  border-radius: 4px;
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.8);
+}
+.crt__slot.is-receiving .crt__slot-mouth {
+  background: var(--accent);
+  animation: slotPulse 0.4s ease;
+}
+@keyframes slotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.crt__controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0.75rem;
+}
+.crt__btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.12s ease;
+}
+.crt__btn:hover { transform: translateY(-2px); }
+.crt__btn:active { transform: translateY(1px); box-shadow: 1px 1px 0px var(--ink); }
+.crt__btn--power { background: var(--accent); color: var(--bg); }
+
+.crt__menu {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.crt__menu-btn {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  border-radius: 4px;
+}
+.crt__menu-btn.is-active { background: var(--accent); color: var(--bg); }
+
+.crt__brand {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ============ ESTANTE DE VHS — vista POV debajo de la TV ============ */
+.vhs-tray-wrap { width: 100%; }
+
+.vhs-tray__hint {
+  text-align: center;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+  margin: 0 0 1rem;
+}
+
+.vhs-tray {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 1.1rem);
+  flex-wrap: wrap;
+  /* leve perspectiva para reforzar la sensación de mirar el estante desde arriba */
+  perspective: 900px;
+}
+
+.vhs-box {
+  --case-color: #999;
+  position: relative;
+  width: clamp(88px, 11vw, 116px);
+  aspect-ratio: 5 / 7;
+  cursor: pointer;
+  background: var(--case-color);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0px var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.55rem 0.5rem;
+  color: #fff;
+  text-align: left;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  transform: rotateX(6deg);
+  overflow: hidden;
+}
+
+.vhs-box:hover,
+.vhs-box:focus-visible {
+  transform: rotateX(6deg) translateY(-10px);
+  box-shadow: 7px 10px 0px var(--ink);
+}
+
+.vhs-box.is-active {
+  transform: rotateX(6deg) translateY(-14px);
+  box-shadow: 8px 12px 0px var(--ink);
+}
+
+/* Franja tipo "ventana" de cassette asomando arriba del estuche */
+.vhs-box::before {
+  content: "";
+  position: absolute;
+  top: -6px; left: 10%;
+  width: 80%; height: 14px;
+  background: repeating-linear-gradient(90deg, #1a1a1a 0 3px, #333 3px 6px);
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+}
+
+.vhs-box__label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+.vhs-box__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.15;
+}
+
+/* La cassette que "sale" del estuche y vuela hacia la TV.
+   Se instancia dinámicamente vía JS como clon fixed-position. */
+.flying-cassette {
+  position: fixed;
+  z-index: 500;
+  pointer-events: none;
+  background: #1c1c1c;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0px var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8%;
+}
+.flying-cassette__reel {
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#444 0deg 15deg, #666 15deg 30deg);
+  border: 2px solid #000;
+}
+
+@media (max-width: 560px) {
+  .vhs-box { width: clamp(76px, 20vw, 96px); }
+}

@@ -1,0 +1,235 @@
+/* ============================================================
+   SECCIÓN "IA EN EL FLUJO DE TRABAJO" — antes de la TV, dinámica
+   ============================================================ */
+.stack {
+  position: relative;
+  z-index: 1;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem) 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.stack__inner {
+  width: 100%;
+  max-width: 880px;
+}
+
+.stack__header { margin-bottom: 1.5rem; }
+.stack__eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.stack__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  margin: 0 0 0.6rem;
+}
+.stack__hint { opacity: 0.7; margin: 0; font-size: 0.95rem; max-width: 56ch; }
+
+/* Terminal de bitácora: reemplaza el antiguo bloque de bio plano.
+   Cada línea aparece progresivamente cuando la sección entra en pantalla
+   (clase .is-visible la agrega js/stack.js vía IntersectionObserver). */
+.stack__terminal {
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  max-width: 62ch;
+}
+
+.stack__terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.stack__terminal-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  opacity: 0.4;
+}
+.stack__terminal-name {
+  margin-left: 0.5rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  opacity: 0.7;
+}
+
+.stack__terminal-body {
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--panel-2);
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.stack__terminal-line {
+  margin: 0 0 0.5rem;
+  opacity: 0;
+  transform: translateY(6px);
+}
+.stack__terminal-line::before {
+  content: "> ";
+  color: var(--accent);
+  font-weight: 700;
+}
+.stack__terminal-line:last-child { margin-bottom: 0; }
+
+.stack__terminal-body.is-visible .stack__terminal-line {
+  animation: terminalLineIn 0.4s ease forwards;
+  animation-delay: calc(var(--line-index) * 0.45s);
+}
+@keyframes terminalLineIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stack__cursor {
+  display: inline-block;
+  color: var(--accent);
+  animation: navBlink 1s steps(1) infinite;
+}
+.stack__terminal-line--cursor::before { content: ""; }
+
+.stack__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+@media (max-width: 560px) {
+  .stack-row { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+.stack-row__label {
+  font-family: "Space Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.65;
+}
+
+.stack-row__track-wrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.stack-row__track {
+  display: flex;
+  gap: 0.7rem;
+  width: max-content;
+  animation: marqueeLeft 22s linear infinite;
+}
+.stack-row:nth-child(even) .stack-row__track {
+  animation-name: marqueeRight;
+}
+.stack-row__track-wrap:hover .stack-row__track,
+.stack-row__track-wrap:focus-within .stack-row__track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.stack-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--ink);
+  white-space: nowrap;
+}
+.stack-chip__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   PLACA "BUILT WITH" — debajo de la TV, estilo spec-sheet/certificación
+   ============================================================ */
+.built-with {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.built-with__plate {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 560px;
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  background: var(--panel-2);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.built-with__seal {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 3px dashed var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.built-with__title {
+  font-family: "Space Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.built-with__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.built-with__item {
+  font-family: "Space Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.35rem 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--bg);
+}
+.built-with__item span {
+  opacity: 0.55;
+  margin-left: 0.35rem;
+}
