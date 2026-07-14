@@ -55,14 +55,23 @@ async function main() {
       contentEl.innerHTML = `<p class="crt__loading">CARGANDO MODO DE SERVICIO…</p>`;
       screenEl.classList.add("is-playing-doom"); // aligera filtros costosos mientras corre
 
-      await startDoomEasterEgg({
+      const ci = await startDoomEasterEgg({
         container,
+        onReady: () => {
+          // El emulador ya está pintando en el contenedor: escondemos nuestro
+          // propio texto de "cargando" para que no se quede pegado encima.
+          contentEl.style.display = "none";
+        },
         onError: () => {
           contentEl.innerHTML = `<p class="crt__error">No se pudo cargar el modo de servicio. Revisa tu conexión o intenta de nuevo más tarde.</p>`;
           screenEl.classList.remove("is-playing-doom");
           doomTriggered = false;
         }
       });
+
+      // Respaldo: si por lo que sea el evento "emu-ready" nunca llega,
+      // igual escondemos el texto de carga pasados unos segundos.
+      if (ci) setTimeout(() => { contentEl.style.display = "none"; }, 4000);
     }
   });
 }

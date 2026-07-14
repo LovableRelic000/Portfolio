@@ -16,7 +16,7 @@ const JSDOS_JS = "https://v8.js-dos.com/latest/js-dos.js";
 // de js-dos. Sirve para validar que todo el flujo (carga perezosa, contenedor,
 // API) funciona end-to-end sin depender de que ya tengas tu propio bundle de
 // Doom listo. Reemplaza esta URL por la de tu bundle real (ver README).
-const DOOM_BUNDLE_URL = "https://v8.js-dos.com/bundles/digger.jsdos";
+const DOOM_BUNDLE_URL = "https://v8.js-dos.com/bundles/doom.jsdos";
 
 let loadingPromise = null;
 
@@ -53,13 +53,29 @@ async function ensureJsDosLoaded() {
  * Arranca el bundle .jsdos dentro del contenedor de la TV, detrás de los filtros
  * de scan lines y curvatura (que viven en capas CSS por encima, ver hardware.css).
  */
-export async function startDoomEasterEgg({ container, onError }) {
+export async function startDoomEasterEgg({ container, onReady, onError }) {
   try {
     await ensureJsDosLoaded();
     container.hidden = false;
     container.innerHTML = "";
 
-    const ci = await window.Dos(container, { url: DOOM_BUNDLE_URL });
+    const ci = await window.Dos(container, {
+      url: DOOM_BUNDLE_URL,
+      // "kiosk" oculta la barra de guardado/carga (el panel "No changes loaded /
+      // UPLOAD" que viste) — no la necesitamos para un Easter Egg embebido.
+      kiosk: true,
+      // Intenta arrancar sin esperar un click extra en el botón de play grande.
+      // Nota: algunos navegadores igual exigen un gesto del usuario para
+      // desbloquear audio; como el propio trigger (Konami / botones) ya es un
+      // gesto, en la mayoría de casos esto es suficiente para saltárselo.
+      autoStart: true,
+      renderAspect: "4/3",
+      imageRendering: "pixelated",
+      onEvent: (event) => {
+        // "emu-ready" = el core ya está pintando frames en el contenedor.
+        if (event === "emu-ready") onReady?.();
+      },
+    });
     return ci;
   } catch (err) {
     console.warn("No se pudo iniciar el Easter Egg:", err);
